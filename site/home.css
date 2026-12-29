@@ -200,3 +200,15 @@ footer b{color:#fff}
 .rh-hero .rh-portrait-glow{right:auto;left:calc(50% - 140px)}
 }
 .rh-lead .rh-name{font-weight:700;color:#aadbe0;white-space:nowrap}
+/* phone only: swipeable card stack */
+.vc-nav{display:none}
+@media (max-width:620px){
+#virtual-clinic{overflow:hidden}
+.vc-grid.vc-swipe{grid-template-columns:1fr;padding:0 24px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.vc-swipe>.vc-card{grid-area:1/1;transform-origin:50% 100%;transition:transform .35s ease;box-shadow:0 10px 26px rgba(8,25,73,.14)}
+.vc-swipe.vc-dragging>.vc-card{transition:none}
+.vc-nav{display:flex;justify-content:center;align-items:center;gap:20px;margin-top:26px;font-weight:700;font-size:14px}
+.vc-nav button{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:20px;cursor:pointer}
+.vc-nav .vc-prev svg{transform:scaleX(-1)}
+}
+@media (prefers-reduced-motion:reduce){.vc-swipe>.vc-card{transition:none}}

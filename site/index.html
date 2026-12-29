@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/logo-mark.svg?v=3" type="image/svg+xml">
-<link rel="stylesheet" href="home.css?v=24">
+<link rel="stylesheet" href="home.css?v=25">
 <style>.mq-copy{display:none}
 @media(max-width:620px){
 .mq{overflow:hidden;white-space:nowrap;padding:9px 0!important;text-align:left!important}
@@ -322,6 +322,39 @@ function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',Stri
 b.addEventListener('click',function(){set(!n.classList.contains('open'))});
 n.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus()}})})();
+</script>
+<script>
+/* phone only: Virtual Clinic cards as a swipeable stack */
+(function(){
+var g=document.querySelector('#virtual-clinic .vc-grid'),cards=[].slice.call(g.children),n=cards.length,a=0,mq=matchMedia('(max-width:620px)'),x0,y0,dx=0,drag=false,moved=false;
+var nav=document.createElement('div');nav.className='vc-nav';
+nav.innerHTML='<button type="button" class="vc-prev" aria-label="Previous service"><svg class="lc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></button><span aria-live="polite"></span><button type="button" class="vc-next" aria-label="Next service"><svg class="lc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></button>';
+g.after(nav);
+function draw(){
+  var on=mq.matches;g.classList.toggle('vc-swipe',on);
+  cards.forEach(function(c,i){
+    var d=(i-a+n)%n;if(d===n-1)d=-1;
+    c.inert=on&&d!==0;
+    c.style.transform=on&&d?'translateX('+d*11+'px) rotate('+d*3.5+'deg) scale('+(1-Math.abs(d)*.05)+')':'';
+    c.style.zIndex=on?10-Math.abs(d):'';
+  });
+  nav.querySelector('span').textContent=(a+1)+' of '+n;
+}
+function go(step){a=(a+step+n)%n;draw()}
+nav.querySelector('.vc-prev').onclick=function(){go(-1)};
+nav.querySelector('.vc-next').onclick=function(){go(1)};
+g.addEventListener('pointerdown',function(e){if(!mq.matches)return;x0=e.clientX;y0=e.clientY;dx=0;drag=true;moved=false});
+g.addEventListener('pointermove',function(e){
+  if(!drag)return;dx=e.clientX-x0;
+  if(!moved){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(e.clientY-y0))return;moved=true;g.setPointerCapture(e.pointerId);g.classList.add('vc-dragging')}
+  cards[a].style.transform='translateX('+dx+'px) rotate('+dx/22+'deg)';
+});
+function end(){if(!drag)return;drag=false;g.classList.remove('vc-dragging');if(moved&&Math.abs(dx)>60)go(dx<0?1:-1);else draw()}
+g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);
+g.addEventListener('click',function(e){if(moved){e.preventDefault();moved=false}},true);
+g.addEventListener('dragstart',function(e){if(mq.matches)e.preventDefault()});
+mq.addEventListener('change',draw);draw();
+})();
 </script>
 </body>
 </html>

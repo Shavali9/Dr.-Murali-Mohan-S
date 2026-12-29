@@ -166,6 +166,12 @@
 .lh-video{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 20px;border:1.5px solid #bdcbea;border-radius:999px;background:#fff;color:#0b1b4a;font-size:14px;font-weight:700;transition:border-color .3s,box-shadow .3s}.lh-video:hover{border-color:#173b83;box-shadow:0 10px 22px rgba(11,27,74,.12)}.lh-video svg{flex:none}.lh-soon{padding:3px 9px;border-radius:999px;background:#fff3d6;color:#6b4700;font-size:11px;line-height:1.4;white-space:nowrap}
 @media(max-width:900px){.lh-photo img{left:6.5%}}
 .lh .lh-quals{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px;row-gap:4px;width:fit-content;max-width:100%;padding:16px 22px;border-radius:14px;background:#e6edfc;border-left:5px solid #173b83;color:#3a476b;font-size:14px;line-height:1.4}.lh .lh-quals li{padding:0;border:0;background:none}.lh .lh-quals li:first-child{flex-basis:100%;color:#0b1b4a;font-size:20px;font-weight:700}.lh .lh-quals li+li::before{content:none}.lh .lh-quals li:nth-child(n+3)::before{content:"\00b7";margin-right:10px}
+/* phone only: expertise cards stack as you scroll */
+@media(max-width:620px){
+.expertise .specialty-grid{display:block}
+.expertise .specialty-grid .specialty{position:sticky;top:calc(80px + var(--i)*12px);min-height:330px;margin:0 0 28px;background:#fff;transform-origin:50% 0;transition:box-shadow .3s;box-shadow:0 -6px 24px rgba(11,27,74,.12)}
+.expertise .specialty-grid .specialty:last-child{margin-bottom:0}
+}
   </style>
 <style>.mq-copy{display:none}
 @media(max-width:620px){
@@ -412,5 +418,22 @@
 .vswitch a[aria-current]{background:#081949;color:#fff}
 @media(max-width:620px){.vswitch{bottom:16px}}</style>
 <nav class="vswitch" aria-label="Design version"><a href="index.html">V1</a><a href="v2.html" aria-current="page">V2</a></nav>
+<script>
+(function(){
+var cards=[].slice.call(document.querySelectorAll('.expertise .specialty')),mq=matchMedia('(max-width:620px)'),still=matchMedia('(prefers-reduced-motion:reduce)'),wait=false;
+cards.forEach(function(c,i){c.style.setProperty('--i',i)});
+function draw(){
+  wait=false;
+  var on=mq.matches&&!still.matches,covered=0;
+  for(var i=cards.length-1;i>=0;i--){
+    var c=cards[i];
+    c.style.transform=on?'scale('+(1-.03*covered)+')':'';
+    if(on){var gap=c.getBoundingClientRect().top-parseFloat(getComputedStyle(c).top);covered+=Math.min(1,Math.max(0,1-gap/c.offsetHeight))}
+  }
+}
+function ask(){if(!wait){wait=true;requestAnimationFrame(draw)}}
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);mq.addEventListener('change',ask);draw();
+})();
+</script>
 </body>
 </html>

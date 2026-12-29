@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>My Patient Portal (prototype) | Bangalore Neurosurgery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Sora:wght@300;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="flow.css">
+<link rel="stylesheet" href="portal.css">
+</head>
+<body>
+<p class="notice">Design prototype with made-up data. Nothing you enter is sent, stored or charged.</p>
+
+<header class="flow-head">
+  <a class="brand" href="index.html">Bangalore Neurosurgery<small>My Patient Portal</small></a>
+  <button type="button" class="exit link" id="signout" hidden>Sign out</button>
+  <a class="exit" href="index.html" id="exit">Exit</a>
+</header>
+
+<main class="flow">
+  <p class="emergency"><b>Sudden weakness, severe headache, seizure or loss of consciousness?</b> The portal is not watched for emergencies. Go to the nearest emergency department.</p>
+
+  <!-- Sign in -->
+  <form class="step" id="signin" novalidate>
+    <h1 tabindex="-1">Sign in</h1>
+    <label class="field">Registered mobile number<span class="hint">10 digits. We send a code to check it.</span><input name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10"></label>
+    <label class="field" id="code-field" hidden>6-digit code<span class="hint">Prototype: any 6 digits work.</span><input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label>
+    <p class="error" id="signin-error" role="alert" hidden></p>
+    <button type="submit" class="btn btn-navy wide" id="signin-next">Send code</button>
+    <p class="below"><button type="button" class="link" id="old-patient">Treated before, or at Synapse Clinics? Ask us to link your records</button></p>
+  </form>
+
+  <!-- Link earlier records -->
+  <form class="step" id="linking" novalidate hidden>
+    <h1 tabindex="-1">Link your earlier records</h1>
+    <p class="lead">Care team staff check these details before any record is shown. Entering them does not give access by itself.</p>
+    <label class="field">Patient’s full name<input name="name" required></label>
+    <label class="field">Year of birth<input name="year" inputmode="numeric" maxlength="4" required></label>
+    <label class="field">Where and roughly when were you treated?<textarea name="where" rows="3" required></textarea></label>
+    <p class="error" id="linking-error" role="alert" hidden></p>
+    <div class="nav-row">
+      <button type="button" class="btn btn-line" id="linking-back">Back</button>
+      <button type="submit" class="btn btn-navy">Send request</button>
+    </div>
+  </form>
+
+  <!-- Portal -->
+  <div id="portal" hidden>
+    <label class="person">Viewing records for
+      <select id="person">
+        <option value="self">Sample Patient (you)</option>
+        <option value="parent">Sample Parent (you care for them)</option>
+      </select>
+    </label>
+
+    <div class="tabbar" role="tablist" aria-label="Portal sections">
+      <button type="button" role="tab" id="tab-home" aria-controls="home">Home</button>
+      <button type="button" role="tab" id="tab-visits" aria-controls="visits">Visits</button>
+      <button type="button" role="tab" id="tab-records" aria-controls="records">Records</button>
+      <button type="button" role="tab" id="tab-care" aria-controls="care">Care plan</button>
+      <button type="button" role="tab" id="tab-pay" aria-controls="pay">Payments</button>
+      <button type="button" role="tab" id="tab-help" aria-controls="help">Support</button>
+    </div>
+
+    <section class="step" role="tabpanel" id="home" aria-labelledby="tab-home">
+      <h1 tabindex="-1">Hello, <span data-name>Sample Patient</span></h1>
+      <div data-has="self">
+        <div class="card next">
+          <span class="pill ok">Confirmed</span>
+          <h2>Follow-up video consultation</h2>
+          <p>Thursday, 14 January · 6:00 PM IST<br>Dr. Murali Mohan S.</p>
+          <button type="button" class="btn btn-navy" disabled>Join call</button>
+          <p class="hint">The button opens 10 minutes before your time.</p>
+          <button type="button" class="link" data-say="Camera and microphone check: in the live portal this runs before you join.">Check camera and microphone</button>
+        </div>
+        <h2 class="sub">To do</h2>
+        <ul class="rows">
+          <li><div><b>Weekly check-in</b><span>Due 4 January</span></div><button type="button" class="link" data-go="care">Start</button></li>
+          <li><div><b>Upload your latest MRI report</b><span>Needed before 14 January</span></div><button type="button" class="link" data-go="records">Upload</button></li>
+        </ul>
+        <h2 class="sub">Second opinion</h2>
+        <ul class="rows">
+          <li><div><b>No open case</b><span>Ask for a new opinion with your reports</span></div><a class="link" href="second-opinion.html">Start</a></li>
+        </ul>
+      </div>
+      <div data-has="parent" class="empty">
+        <p><b>Nothing scheduled.</b> No visits or tasks yet for this person.</p>
+        <button type="button" class="btn btn-navy" data-go="visits">Request a visit</button>
+      </div>
+    </section>
+
+    <section class="step" role="tabpanel" id="visits" aria-labelledby="tab-visits" hidden>
+      <h1 tabindex="-1">Visits</h1>
+      <div data-has="self">
+        <h2 class="sub">Coming up</h2>
+        <ul class="rows">
+          <li><div><b>Video follow-up</b><span>14 January · 6:00 PM IST</span></div><button type="button" class="link" data-say="In the live portal, you pick a new time here. The rules for rescheduling are still to be decided.">Change</button></li>
+        </ul>
+        <h2 class="sub">Earlier</h2>
+        <ul class="rows">
+          <li><div><b>Video consultation</b><span>3 December 2026 · Summary released</span></div><button type="button" class="link" data-go="records">Summary</button></li>
+          <li><div><b>Visit at SPARSH Hospital, Hennur</b><span>12 November 2026 · Recorded by the hospital</span></div></li>
+        </ul>
+      </div>
+      <form class="request" id="visit-form" novalidate>
+        <h2 class="sub">Request a follow-up</h2>
+        <label class="field">What is it about?<select name="about"><option>An existing condition</option><option>A new concern</option></select></label>
+        <label class="field">Tell us briefly<textarea name="note" rows="3" required></textarea></label>
+        <button type="submit" class="btn btn-navy wide">Send request</button>
+        <p class="receipt" role="status" hidden></p>
+      </form>
+    </section>
+
+    <section class="step" role="tabpanel" id="records" aria-labelledby="tab-records" hidden>
+      <h1 tabindex="-1">Records</h1>
+      <p class="lead">Only documents released to you appear here.</p>
+      <div data-has="self">
+        <ul class="rows">
+          <li><div><b>Consultation summary</b><span>3 December 2026 · Released by Dr. Murali</span></div><button type="button" class="link" data-say="Prototype: there is no file behind this entry.">View</button></li>
+          <li><div><b>MRI report</b><span>28 November 2026 · Uploaded by you</span></div><button type="button" class="link" data-say="Prototype: there is no file behind this entry.">View</button></li>
+          <li><div><b>Hospital discharge summary</b><span>Not available in this portal</span></div><button type="button" class="link" data-pick>Upload a copy</button></li>
+        </ul>
+      </div>
+      <div data-has="parent" class="empty"><p><b>No records yet.</b> Upload a report, or ask us to link records from earlier care.</p></div>
+      <label class="drop">
+        <input type="file" id="upload" multiple accept=".pdf,.jpg,.jpeg,.png,.dcm,.zip">
+        <b>Upload a report or scan</b>
+        <span>PDF, JPG, PNG, DICOM or ZIP, up to 50 MB each</span>
+      </label>
+      <ul class="rows" id="uploads" aria-live="polite"></ul>
+    </section>
+
+    <section class="step" role="tabpanel" id="care" aria-labelledby="tab-care" hidden>
+      <h1 tabindex="-1">Care plan</h1>
+      <div data-has="self">
+        <p class="lead">Set by Dr. Murali after your consultation on 3 December. Sample plan, not medical advice.</p>
+        <ol class="track">
+          <li class="current"><b>Weekly check-in</b><span>Every Monday until your follow-up</span></li>
+          <li><b>Repeat scan</b><span>Before the follow-up, as advised</span></li>
+          <li><b>Follow-up consultation</b><span>14 January</span></li>
+        </ol>
+        <form id="checkin" novalidate>
+          <h2 class="sub">This week’s check-in</h2>
+          <fieldset class="choices">
+            <legend>Compared with last week, I feel</legend>
+            <label><input type="radio" name="feel" value="Better"> Better</label>
+            <label><input type="radio" name="feel" value="The same"> The same</label>
+            <label><input type="radio" name="feel" value="Worse"> Worse</label>
+          </fieldset>
+          <p class="emergency" id="worse" hidden><b>Do not wait for a reply.</b> If symptoms are sudden or severe, go to the nearest emergency department or call 080 61 222 000.</p>
+          <label class="field">Anything new? <em>optional</em><textarea name="note" rows="2"></textarea></label>
+          <button type="submit" class="btn btn-navy wide">Send check-in</button>
+          <p class="receipt" role="status" hidden></p>
+        </form>
+      </div>
+      <div data-has="parent" class="empty"><p><b>No care plan.</b> A plan appears here after a consultation, once Dr. Murali approves it.</p></div>
+    </section>
+
+    <section class="step" role="tabpanel" id="pay" aria-labelledby="tab-pay" hidden>
+      <h1 tabindex="-1">Payments</h1>
+      <div data-has="self">
+        <ul class="rows">
+          <li><div><b>Video consultation, 3 December</b><span>Paid · Amount to be confirmed</span></div><button type="button" class="link" data-say="Prototype: the receipt would download here.">Receipt</button></li>
+        </ul>
+      </div>
+      <div data-has="parent" class="empty"><p><b>No payments.</b></p></div>
+      <p class="hint">Fees and refund rules are <span class="draft">awaiting approval</span></p>
+    </section>
+
+    <section class="step" role="tabpanel" id="help" aria-labelledby="tab-help" hidden>
+      <h1 tabindex="-1">Support</h1>
+      <p class="lead">For appointments, records and payments. Not for medical advice or emergencies.</p>
+      <form id="support-form" novalidate>
+        <label class="field">What do you need help with?<select name="kind"><option>Appointment</option><option>Records</option><option>Payment</option><option>Something else</option></select></label>
+        <label class="field">Message<textarea name="note" rows="3" required></textarea></label>
+        <button type="submit" class="btn btn-navy wide">Send</button>
+        <p class="receipt" role="status" hidden></p>
+      </form>
+      <ul class="rows" id="requests"></ul>
+      <p class="hint">Support hours and reply time are <span class="draft">awaiting approval</span></p>
+    </section>
+
+    <p class="say" id="say" role="status" hidden></p>
+  </div>
+
+  <section class="step" id="linked" hidden>
+    <h1 tabindex="-1">Request sent</h1>
+    <p class="lead">The care team will check your details and contact you. No records are shown until they are verified.</p>
+    <a class="btn btn-navy" href="index.html">Back to the website</a>
+  </section>
+</main>
+<script src="portal.js"></script>
+</body>
+</html>

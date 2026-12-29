@@ -1,0 +1,35 @@
+.wide{width:100%;cursor:pointer;font:600 1rem var(--sans)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.flow select,.person select{display:block;width:100%;margin-top:6px;min-height:50px;font:400 1rem var(--sans);color:var(--navy);padding:0 12px;border:1px solid #9fb0bf;border-radius:12px;background:#fff}
+.link{background:none;border:0;padding:0;min-height:44px;display:inline-flex;align-items:center;font:600 .95rem var(--sans);color:var(--teal);text-decoration:underline;text-underline-offset:4px;cursor:pointer;text-align:left}
+.below{margin-top:12px;text-align:center}
+.person{display:block;font-weight:600;margin-bottom:14px}
+
+.tabbar{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:14px}
+.tabbar button{font:600 .9rem var(--sans);min-height:46px;padding:0 4px;border-radius:30px;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer}
+.tabbar button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+@media (max-width:620px){.tabbar{grid-template-columns:repeat(3,1fr)}.tabbar button{border-radius:14px}}
+
+.sub{font:600 1.05rem var(--serif);text-align:left;margin:26px 0 8px}
+.card{border:1px solid var(--line);border-radius:18px;padding:20px;background:#f6f8fb}
+.card h2{font:600 1.15rem/1.4 var(--serif);margin:10px 0 4px;text-align:left}
+.card .btn{margin-top:14px;cursor:pointer;font:600 1rem var(--sans)}
+.pill{display:inline-block;font-size:.76rem;font-weight:600;border-radius:30px;padding:3px 12px}
+.pill.ok{background:#ddf1ee;color:#07585f}
+
+.rows li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.rows b{display:block}
+.rows span{display:block;font-size:.9rem;color:var(--slate)}
+.rows .link{flex:none}
+.rows .bad{color:#8f2b20}
+.empty p{margin-bottom:16px}
+.empty .btn{cursor:pointer;font:600 1rem var(--sans)}
+.drop{margin-top:20px}
+.receipt{margin-top:14px;padding:14px 18px;border-radius:12px;background:#e6f4f1;color:#07484e}
+.say{position:sticky;bottom:12px;margin-top:14px;padding:14px 18px;border-radius:12px;background:var(--navy);color:#fff}
+#checkin .emergency{margin-bottom:18px;font-size:.92rem}
+.flow h1{text-transform:none}
+.flow h1 span{display:inline;color:inherit;font:inherit}
+/* styles.css also has a .sub rule for the dark section */
+.flow .sub{color:var(--navy);margin:26px 0 8px}
+.flow .card h2{margin:10px 0 4px}

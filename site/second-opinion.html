@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Second opinion (prototype) | Bangalore Neurosurgery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Sora:wght@300;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="flow.css">
+</head>
+<body>
+<p class="notice">Design prototype. Nothing you enter is sent, stored or charged. Please use made-up details.</p>
+
+<header class="flow-head">
+  <a class="brand" href="index.html">Bangalore Neurosurgery<small>Second opinion with Dr. Murali Mohan S.</small></a>
+  <a class="exit" href="index.html">Exit</a>
+</header>
+
+<main class="flow">
+  <ol class="steps" aria-label="Progress">
+    <li>Register</li><li>Your case</li><li>Reports</li><li>Time</li><li>Pay</li>
+  </ol>
+
+  <p class="emergency"><b>Sudden weakness, severe headache, seizure or loss of consciousness?</b> Do not use this form. Go to the nearest emergency department.</p>
+
+  <form id="flow" novalidate>
+
+    <section class="step" data-step="0">
+      <h1 tabindex="-1">Who is this opinion for?</h1>
+      <fieldset class="choices">
+        <legend>Patient</legend>
+        <label><input type="radio" name="who" value="Myself" checked> Myself</label>
+        <label><input type="radio" name="who" value="Family member"> A family member I care for</label>
+      </fieldset>
+      <label class="field">Patient’s full name<input name="patient" autocomplete="name" required></label>
+      <label class="field">Patient’s age<input name="age" type="number" min="0" max="120" inputmode="numeric" required></label>
+      <label class="field" data-show="caregiver" hidden>Your name and relationship to the patient<input name="caregiver" placeholder="For example, Asha, daughter"></label>
+      <label class="field">Mobile number<span class="hint">10 digits. We send a code to check it.</span><input name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" pattern="[6-9][0-9]{9}" maxlength="10" required></label>
+      <div class="otp">
+        <button type="button" class="btn btn-line" id="send-code">Send code</button>
+        <label class="field" data-show="code" hidden>6-digit code<span class="hint">Prototype: any 6 digits work.</span><input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+      </div>
+      <label class="tick"><input type="checkbox" name="consent" required> I agree to the teleconsultation consent and privacy notice, and I am allowed to share this patient’s records. <span class="draft">Draft wording, awaiting approval</span></label>
+    </section>
+
+    <section class="step" data-step="1" hidden>
+      <h1 tabindex="-1">Tell us about the case</h1>
+      <label class="field">What would you like Dr. Murali’s opinion on?<textarea name="question" rows="3" required placeholder="For example, is surgery needed for a disc problem?"></textarea></label>
+      <label class="field">Main symptoms and when they started<textarea name="symptoms" rows="3" required></textarea></label>
+      <label class="field">Current diagnosis <em>optional</em><input name="diagnosis"></label>
+      <label class="field">Treatment already advised <em>optional</em><textarea name="treatment" rows="2"></textarea></label>
+    </section>
+
+    <section class="step" data-step="2" hidden>
+      <h1 tabindex="-1">Upload reports and scans</h1>
+      <p class="lead">PDF, JPG, PNG, DICOM or ZIP, up to 50 MB each. Phone photos of paper reports are fine.</p>
+      <label class="drop">
+        <input type="file" id="files" multiple accept=".pdf,.jpg,.jpeg,.png,.dcm,.zip">
+        <b>Choose files or take a photo</b>
+        <span>You can add several at once</span>
+      </label>
+      <ul id="file-list" aria-live="polite"></ul>
+      <label class="tick"><input type="checkbox" name="later"> My scans are on film or CD, or I don’t have them yet. The care team can tell me what to do.</label>
+    </section>
+
+    <section class="step" data-step="3" hidden>
+      <h1 tabindex="-1">Choose a time</h1>
+      <p class="lead">Video call, Indian Standard Time. These are sample times.</p>
+      <fieldset class="days"><legend>Day</legend><div id="days"></div></fieldset>
+      <fieldset class="times"><legend>Time</legend><div id="times"></div></fieldset>
+    </section>
+
+    <section class="step" data-step="4" hidden>
+      <h1 tabindex="-1">Check and pay</h1>
+      <dl class="summary" id="summary"></dl>
+      <div class="fee"><span>Second opinion fee</span><b>To be confirmed</b></div>
+      <p class="lead">Dr. Murali reviews your records first. If a remote opinion is not suitable, you are told what to do next and the fee is refunded. <span class="draft">Proposed policy, awaiting approval</span></p>
+      <fieldset class="choices">
+        <legend>Pay with</legend>
+        <label><input type="radio" name="method" value="UPI" checked> UPI</label>
+        <label><input type="radio" name="method" value="Card"> Card</label>
+        <label><input type="radio" name="method" value="Net banking"> Net banking</label>
+      </fieldset>
+      <p class="hint">You will enter payment details on the payment provider’s secure page, not here.</p>
+      <label class="tick"><input type="checkbox" name="fail"> Prototype only: show a failed payment</label>
+    </section>
+
+    <p class="error" id="error" role="alert" hidden></p>
+    <div class="nav-row" id="nav-row">
+      <button type="button" class="btn btn-line" id="back">Back</button>
+      <button type="submit" class="btn btn-navy" id="next">Continue</button>
+    </div>
+  </form>
+
+  <section class="step done" data-step="5" hidden>
+    <h1 tabindex="-1">Request received</h1>
+    <p class="lead">Your time is held, not yet confirmed. It is confirmed once the records are checked.</p>
+    <p class="ref">Reference <b id="ref"></b></p>
+    <ol class="track">
+      <li class="current"><b>Submitted</b><span>Payment recorded (simulated)</span></li>
+      <li><b>Records check</b><span>The care team may ask for more information</span></li>
+      <li><b>Doctor’s review</b><span>Dr. Murali decides if a remote opinion is suitable</span></li>
+      <li><b>Video consultation</b><span id="when"></span></li>
+      <li><b>Written opinion</b><span>Released to your patient portal</span></li>
+    </ol>
+    <a class="btn btn-navy" href="index.html">Back to the website</a>
+  </section>
+</main>
+<script src="flow.js"></script>
+</body>
+</html>
